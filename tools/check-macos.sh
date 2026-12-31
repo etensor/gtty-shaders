@@ -6,7 +6,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 for f in cursor/*.glsl backdrop/*.glsl; do
   name="$(basename "$f" .glsl)"
-  cat tools/prelude.glsl "$f" > "$tmp/shader.frag"
+  cat tools/prelude.inc "$f" > "$tmp/shader.frag"
   glslangValidator -V --quiet "$tmp/shader.frag" -o "$tmp/shader.spv"
   spirv-cross "$tmp/shader.spv" --msl --msl-decoration-binding --output "$tmp/$name.metal"
 done

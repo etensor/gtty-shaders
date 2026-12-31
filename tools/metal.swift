@@ -33,7 +33,7 @@ let source = texture(.shaderRead), target = texture(.renderTarget)
 source.replace(region: everything, mipmapLevel: 0,
                withBytes: Array(repeating: paper, count: width * height).flatMap { $0 }, bytesPerRow: width * 4)
 
-// Offsets are the std140 layout of the block in prelude.glsl.
+// Offsets are the std140 layout of the block in prelude.inc.
 var globals = [UInt8](repeating: 0, count: 4496)
 func put<T>(_ offset: Int, _ values: T...) {
     values.withUnsafeBytes { globals.replaceSubrange(offset..<offset + $0.count, with: $0) }

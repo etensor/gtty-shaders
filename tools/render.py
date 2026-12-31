@@ -66,7 +66,7 @@ class Renderer:
                                [EGL_CONTEXT_MAJOR_VERSION, 4, EGL_CONTEXT_MINOR_VERSION, 3, EGL_NONE])
         surface = eglCreatePbufferSurface(d, config[0], [EGL_WIDTH, 16, EGL_HEIGHT, 16, EGL_NONE])
         eglMakeCurrent(d, surface, surface, ctx)
-        prelude = (Path(__file__).parent / "prelude.glsl").read_text()
+        prelude = (Path(__file__).parent / "prelude.inc").read_text()
         self.programs = [self.program(prelude + Path(s).read_text(), s) for s in shaders]
         glBindVertexArray(glGenVertexArrays(1))
         self.ubo, self.fbo = glGenBuffers(1), glGenFramebuffers(1)
@@ -124,7 +124,7 @@ class Renderer:
         # Ghostty reports the cursor's +y edge: its top on Linux, its bottom on macOS.
         edge = (lambda row: PAD + (row + 1) * CH) if self.macos else (lambda row: H - PAD - row * CH)
         rect = lambda m: (PAD + m[1] * CW, edge(m[2]), CW, CH)
-        # Offsets are the std140 layout of the block in prelude.glsl.
+        # Offsets are the std140 layout of the block in prelude.inc.
         # The clock starts well after zero, as it does in a real terminal.
         u, start = bytearray(4496), 40.0
         struct.pack_into("4f", u, 0, W, H, 1, start + now)

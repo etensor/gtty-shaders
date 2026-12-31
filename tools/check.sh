@@ -7,7 +7,7 @@ command -v glslangValidator >/dev/null || { echo "glslangValidator not found (pa
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 failed=0
 for f in cursor/*.glsl backdrop/*.glsl; do
-  cat tools/prelude.glsl "$f" > "$tmp/shader.frag"
+  cat tools/prelude.inc "$f" > "$tmp/shader.frag"
   if out="$(glslangValidator "$tmp/shader.frag")"; then
     echo "ok    $f"
   else
