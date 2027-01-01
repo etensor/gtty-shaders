@@ -1,13 +1,21 @@
 # gtty-shaders
 
-**Cursor effects and living backdrops for [Ghostty](https://ghostty.org). Small, quick, and out of the way of your text.**
+**A hydrogen atom behind your code. A cursor that travels by portal. Nineteen shaders for [Ghostty](https://ghostty.org).**
 
-![A terminal trying on several cursor effects: phosphor blocks, a woven portal, fine symbols, falling glyphs and a circuit track](docs/hero.gif)
+![Four backdrops moving behind the same code: a hydrogen atom, three orbiting suns, a Julia set and a Sierpinski zoom](docs/backdrops.webp)
 
-Nineteen shaders, each a single file with nothing to install. They work in Ghostty on Linux and
-macOS, and in [cmux](https://github.com/manaflow-ai/cmux).
+The physics and the fractals are computed live, on your graphics card, while you work. Most of them
+notice you: type and the atom emits a photon, move and the three suns feel your cursor pull.
+
+And you can still read your code. Each shader is a single file, for Ghostty on Linux and macOS, and
+for [cmux](https://github.com/manaflow-ai/cmux).
 
 ## Try it
+
+**The fun way:** [ghostfx](https://github.com/etensor/ghostfx) installs them all and lets you switch,
+stack and colour them live.
+
+**By hand:**
 
 ```bash
 git clone https://github.com/etensor/gtty-shaders ~/.config/ghostty/gtty-shaders
@@ -19,9 +27,11 @@ Pick one, add it to your Ghostty config, and reload:
 custom-shader = ~/.config/ghostty/gtty-shaders/cursor/cursor_phosphor.glsl
 ```
 
-Add more lines to stack more of them.
+Add more lines to stack more of them. Put a backdrop first and the cursor effects after it.
 
 ## Cursor
+
+![A terminal trying on several cursor effects: phosphor blocks, a woven portal, fine symbols, falling glyphs and a circuit track](docs/hero.gif)
 
 <table>
 <tr>
@@ -75,6 +85,8 @@ again. Ghostty only reads a shader anew when the list changes.
 
 ## Backdrop
 
+Nine worlds to work in front of.
+
 ![Nine backdrops behind the same code](docs/backdrops.jpg)
 
 | Shader | What you are looking at |
@@ -98,9 +110,7 @@ Most files start with a few settings. `STRENGTH` is the one to try first: 0 is o
 In the ones with a resting effect, `RESTING` does the same for that part. `cursor_rain`,
 `cursor_circuit`, `cursor_lock` and the first four backdrops take their colours from your theme.
 
-Two tools of mine use this collection: [ghostfx](https://github.com/etensor/ghostfx) switches,
-stacks and colours shaders live, and [Afterglow](https://github.com/etensor/afterglow) plays some
-of them to your music.
+Want them to dance? [Afterglow](https://github.com/etensor/afterglow) plays some of them to your music.
 
 ## Make one
 
