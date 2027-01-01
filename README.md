@@ -1,14 +1,16 @@
 # gtty-shaders
 
-**A hydrogen atom behind your code. A cursor that travels by portal. Nineteen shaders for [Ghostty](https://ghostty.org).**
+**Living backdrops and cursor effects for the [Ghostty](https://ghostty.org) terminal.**
 
 ![Four backdrops moving behind the same code: a hydrogen atom, three orbiting suns, a Julia set and a Sierpinski zoom](docs/backdrops.webp)
 
-The physics and the fractals are computed live, on your graphics card, while you work. Most of them
-notice you: type and the atom emits a photon, move and the three suns feel your cursor pull.
+Put a hydrogen atom, a Julia set or three orbiting suns behind your shell, and give the cursor a trail
+worth watching. There are nine backdrops and ten cursor effects, all drawn live by your graphics card.
+Many of them respond as you work: each key makes the atom emit a photon, and the field around the suns
+bends towards your cursor.
 
-And you can still read your code. Each shader is a single file, for Ghostty on Linux and macOS, and
-for [cmux](https://github.com/manaflow-ai/cmux).
+Every shader is a single file, made to keep your text readable. They run in Ghostty on Linux and macOS,
+and in [cmux](https://github.com/manaflow-ai/cmux).
 
 ## Try it
 
