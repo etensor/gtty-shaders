@@ -1,10 +1,11 @@
 # gtty-shaders
 
-**Shaders for [Ghostty](https://ghostty.org) that react to your cursor and stay out of the way of your text.**
+**Cursor effects and living backdrops for [Ghostty](https://ghostty.org). Small, quick, and out of the way of your text.**
 
-![A cursor jumping around a terminal. Glyphs fall from its path, a circuit track follows it, and brackets lock on where it lands](docs/stack.gif)
+![A terminal trying on several cursor effects: phosphor blocks, a woven portal, fine symbols, falling glyphs and a circuit track](docs/hero.gif)
 
-Works in Ghostty on Linux and macOS, and in [cmux](https://github.com/manaflow-ai/cmux).
+Nineteen shaders, each a single file with nothing to install. They work in Ghostty on Linux and
+macOS, and in [cmux](https://github.com/manaflow-ai/cmux).
 
 ## Try it
 
@@ -12,24 +13,65 @@ Works in Ghostty on Linux and macOS, and in [cmux](https://github.com/manaflow-a
 git clone https://github.com/etensor/gtty-shaders ~/.config/ghostty/gtty-shaders
 ```
 
-Pick a shader, add it to your Ghostty config, and reload:
+Pick one, add it to your Ghostty config, and reload:
 
 ```ini
-custom-shader = ~/.config/ghostty/gtty-shaders/cursor/cursor_rain.glsl
+custom-shader = ~/.config/ghostty/gtty-shaders/cursor/cursor_phosphor.glsl
 ```
 
-Add more lines to stack more shaders. The animation above is `cursor_rain`, `cursor_circuit`
-and `cursor_lock`, in that order.
+Add more lines to stack more of them.
 
 ## Cursor
 
-| | |
-|---|---|
-| **`cursor_rain`**<br>The path breaks into glyphs, and they fall. | ![](docs/cursor_rain.gif) |
-| **`cursor_circuit`**<br>Jumps are routed like tracks on a circuit board. | ![](docs/cursor_circuit.gif) |
-| **`cursor_lock`**<br>Brackets snap shut where the cursor lands. | ![](docs/cursor_lock.gif) |
-| **`soliton`**<br>Three electrons in orbit around the cursor. | ![](docs/soliton.gif) |
-| **`flux`**<br>A magnetic field that tightens as you type. | ![](docs/flux.gif) |
+<table>
+<tr>
+<td width="50%"><img src="docs/cursor_phosphor.gif" alt="cursor_phosphor"><br><b><a href="cursor/cursor_phosphor.glsl"><code>cursor_phosphor</code></a></b><br>An old CRT that remembers where the beam has been.</td>
+<td width="50%"><img src="docs/cursor_energy.gif" alt="cursor_energy"><br><b><a href="cursor/cursor_energy.glsl"><code>cursor_energy</code></a></b><br>The cursor stands in a small portal, and travels through it.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/cursor_lambda.gif" alt="cursor_lambda"><br><b><a href="cursor/cursor_lambda.glsl"><code>cursor_lambda</code></a></b><br>Jumps leave fine print. At rest, the cursor carries an exponent.</td>
+<td width="50%"><img src="docs/cursor_rain.gif" alt="cursor_rain"><br><b><a href="cursor/cursor_rain.glsl"><code>cursor_rain</code></a></b><br>The path breaks into glyphs, and they fall.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/cursor_circuit.gif" alt="cursor_circuit"><br><b><a href="cursor/cursor_circuit.glsl"><code>cursor_circuit</code></a></b><br>Jumps are routed like tracks on a circuit board.</td>
+<td width="50%"><img src="docs/cursor_lock.gif" alt="cursor_lock"><br><b><a href="cursor/cursor_lock.glsl"><code>cursor_lock</code></a></b><br>Brackets snap shut where the cursor lands.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/soliton.gif" alt="soliton"><br><b><a href="cursor/soliton.glsl"><code>soliton</code></a></b><br>Three electrons in orbit around the cursor.</td>
+<td width="50%"><img src="docs/flux.gif" alt="flux"><br><b><a href="cursor/flux.glsl"><code>flux</code></a></b><br>A magnetic field that tightens as you type.</td>
+</tr>
+</table>
+
+### For when you stop typing
+
+These two draw nothing until the cursor has been still for a moment, so they go with any of the others.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/cursor_idle.gif" alt="cursor_idle"><br><b><a href="cursor/cursor_idle.glsl"><code>cursor_idle</code></a></b><br>The cursor breathes, and two glints travel round it.</td>
+<td width="50%"><img src="docs/cursor_aurora.gif" alt="cursor_aurora"><br><b><a href="cursor/cursor_aurora.glsl"><code>cursor_aurora</code></a></b><br>A thin edge of light that drifts through neighbouring colours.</td>
+</tr>
+</table>
+
+## Any colour
+
+![cursor_phosphor in amber, blue, purple and pink](docs/colours.gif)
+
+`cursor_phosphor`, `cursor_energy`, `cursor_lambda`, `cursor_idle`, `cursor_aurora` and `flux` have one line
+to change:
+
+```glsl
+#define ACCENT vec3(0.72, 0.45, 1.00) // purple
+```
+
+Or let [ghostfx](https://github.com/etensor/ghostfx) do it, and see it straight away:
+
+```bash
+ghostfx --set cursor_phosphor@amber cursor_idle@ff8800
+```
+
+If you edit the file by hand, remove its line from your config, reload, put it back and reload
+again. Ghostty only reads a shader anew when the list changes.
 
 ## Backdrop
 
@@ -53,16 +95,17 @@ run one backdrop at a time.
 ## Tune it
 
 Most files start with a few settings. `STRENGTH` is the one to try first: 0 is off, 1 is loud.
-The `cursor_*` shaders and the first four backdrops take their colours from your theme.
+In the ones with a resting effect, `RESTING` does the same for that part. `cursor_rain`,
+`cursor_circuit`, `cursor_lock` and the first four backdrops take their colours from your theme.
 
-Two tools of mine use this collection, if you would rather not edit a config:
-[ghostfx](https://github.com/etensor/ghostfx) switches and stacks shaders live, and
-[Afterglow](https://github.com/etensor/afterglow) plays some of them to your music.
+Two tools of mine use this collection: [ghostfx](https://github.com/etensor/ghostfx) switches,
+stacks and colours shaders live, and [Afterglow](https://github.com/etensor/afterglow) plays some
+of them to your music.
 
 ## Make one
 
 ```bash
-tools/render.py cursor/cursor_rain.glsl rain.gif   # preview without opening Ghostty
+tools/render.py cursor/cursor_rain.glsl rain.gif   # preview without opening Ghostty (--close for large type)
 tools/check.sh                                     # compile them all
 ```
 
@@ -71,4 +114,6 @@ would draw. Every push also renders the collection on a real Mac GPU.
 
 Ideas and shaders are welcome in the [issues](https://github.com/etensor/gtty-shaders/issues).
 
-MIT licensed. Made with help from Claude and Codex.
+MIT licensed. The symbols in `cursor_lambda` are drawn from
+[Latin Modern Math](https://www.gust.org.pl/projects/e-foundry/lm-math), under the GUST Font License.
+Made with help from Claude and Codex.

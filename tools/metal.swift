@@ -6,6 +6,8 @@ import Metal
 let width = 800, height = 400, cell = (w: 10, h: 20), row = 5
 // Things that must stay under the cursor whichever way y points.
 let onlyBelow: Set = ["cursor_rain", "resonance"]
+// Things that only show once the cursor has been still for a while.
+let atRest: Set = ["cursor_idle", "cursor_aurora"]
 
 let device = MTLCreateSystemDefaultDevice()!
 let queue = device.makeCommandQueue()!
@@ -39,7 +41,7 @@ func put<T>(_ offset: Int, _ values: T...) {
     values.withUnsafeBytes { globals.replaceSubrange(offset..<offset + $0.count, with: $0) }
 }
 let bottom = Float((row + 1) * cell.h)  // y points down here, so the cursor reports its bottom edge
-put(0, Float(width), Float(height), 1, 40.3)
+put(0, Float(width), Float(height), 1)
 put(208, Float(600), bottom, Float(cell.w), Float(cell.h))
 put(224, Float(100), bottom, Float(cell.w), Float(cell.h))
 put(240, Float(0.95), 0.7, 0.2, 1)
@@ -53,6 +55,7 @@ put(4432, Float(0.95), 0.7, 0.2)
 var failed = false
 for path in CommandLine.arguments.dropFirst() {
     let name = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
+    put(12, Float(atRest.contains(name) ? 43 : 40.3))  // the cursor moved at 40
     let code = try String(contentsOfFile: path, encoding: .utf8)
     let pipeline = MTLRenderPipelineDescriptor()
     pipeline.vertexFunction = vertex

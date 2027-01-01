@@ -29,6 +29,16 @@ CODE = ["$ cat orbit.py", "", "def step(bodies, dt):", "    for b in bodies:",
         "    return bodies", "", "$ git log --oneline", "a9125fa three cursor effects",
         "67b4afc four backdrops", "", "$ "]
 TYPED = "echo wake up"
+JUMPS = [(72, 3, .45), (22, 2, 1.05), (64, 12, 1.05), (64, 1, 1.05), (2 + len(TYPED), 13, 1.05)]
+
+
+def close_up():
+    """A small terminal in large type, for effects that stay near the cursor."""
+    global W, H, CW, CH, PAD, CODE, TYPED, JUMPS
+    W, H, CW, CH, PAD = 760, 392, 20, 44, 20
+    CODE = ["$ cat pulse.py", "def pulse(t):", "    return sin(t) ** 2", "", "", "", "$ "]
+    TYPED = "echo hello"
+    JUMPS = [(29, 1, 1.3), (12, 6, 1.6)]
 
 
 def rgb(h):
@@ -42,21 +52,21 @@ def palette():
     return out + [[(8 + 10 * i) / 255] * 3 for i in range(24)]
 
 
-def session():
+def session(rest=0.0):
     """(time, column, row, characters typed) for every cursor move."""
     t, row, moves = 0.0, len(CODE) - 1, [(-9.0, 2, len(CODE) - 1, 0)]
     for i in range(len(TYPED)):
         t += 0.11
         moves.append((t, 3 + i, row, i + 1))
-    for col, r, wait in [(72, 3, .45), (22, 2, 1.05), (64, 12, 1.05), (64, 1, 1.05), (2 + len(TYPED), row, 1.05)]:
+    for col, r, wait in JUMPS:
         t += wait
         moves.append((t, col, r, len(TYPED)))
-    return moves, t + 1.1
+    return moves, t + 1.1 + rest
 
 
 class Renderer:
-    def __init__(self, shaders, macos=False):
-        self.macos = macos
+    def __init__(self, shaders, macos=False, hollow=False):
+        self.macos, self.hollow = macos, hollow
         d = eglGetDisplay(EGL_DEFAULT_DISPLAY)
         eglInitialize(d, EGLint(), EGLint())
         config, n = (EGLConfig * 1)(), EGLint()
@@ -77,7 +87,7 @@ class Renderer:
         glPixelStorei(GL_PACK_ALIGNMENT, 1)
         self.palette, self.screens = palette(), {}
         font = subprocess.run(["fc-match", "-f", "%{file}", "monospace"], capture_output=True, text=True).stdout
-        self.font = ImageFont.truetype(font, 16)
+        self.font = ImageFont.truetype(font, CH * 16 // 22)
 
     def program(self, fragment, name):
         p = glCreateProgram()
@@ -112,9 +122,9 @@ class Renderer:
                 line += TYPED[:typed] if r == len(CODE) - 1 else ""
                 for c, ch in enumerate(line):
                     color = ANSI[10] if ch == "$" else FG
-                    g.text((PAD + c * CW, PAD + r * CH + 1), ch, fill=color, font=self.font)
+                    g.text((PAD + c * CW, PAD + r * CH + CH // 22), ch, fill=color, font=self.font)
             x, y = PAD + col * CW, PAD + row * CH
-            g.rectangle((x, y, x + CW - 1, y + CH - 1), fill=CURSOR)
+            g.rectangle((x, y, x + CW - 1, y + CH - 1), **({"outline": CURSOR, "width": CH // 22} if self.hollow else {"fill": CURSOR}))
             self.screens[col, row, typed] = np.asarray(im)[::1 if self.macos else -1].copy()
         return self.screens[col, row, typed]
 
@@ -163,10 +173,15 @@ def main():
     ap.add_argument("shaders", nargs="+")
     ap.add_argument("out")
     ap.add_argument("--at", type=float, default=2.0, help="time of a still, in seconds")
+    ap.add_argument("--rest", type=float, default=0.0, help="leave the cursor alone this long at the end")
+    ap.add_argument("--hollow", action="store_true", help="outline the cursor instead of filling it")
     ap.add_argument("--macos", action="store_true", help="render the way Metal does")
+    ap.add_argument("--close", action="store_true", help="a small terminal in large type")
     a = ap.parse_args()
-    r = Renderer(a.shaders, a.macos)
-    moves, length = session()
+    if a.close:
+        close_up()
+    r = Renderer(a.shaders, a.macos, a.hollow)
+    moves, length = session(a.rest)
     if not a.out.endswith(".gif"):
         Image.fromarray(r.frame(a.at, moves)).save(a.out)
         return
