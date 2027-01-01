@@ -1,16 +1,11 @@
 # gtty-shaders
 
-**Living backdrops and cursor effects for the [Ghostty](https://ghostty.org) terminal.**
-
 ![Four backdrops moving behind the same code: a hydrogen atom, three orbiting suns, a Julia set and a Sierpinski zoom](docs/backdrops.webp)
 
-Put a hydrogen atom, a Julia set or three orbiting suns behind your shell, and give the cursor a trail
-worth watching. There are nine backdrops and ten cursor effects, all drawn live by your graphics card.
-Many of them respond as you work: each key makes the atom emit a photon, and the field around the suns
-bends towards your cursor.
+Some sick cursors and backdrops I made with AI for [Ghostty](https://ghostty.org), and anything
+compatible, like [cmux](https://github.com/manaflow-ai/cmux).
 
-Every shader is a single file, made to keep your text readable. They run in Ghostty on Linux and macOS,
-and in [cmux](https://github.com/manaflow-ai/cmux).
+Made with love. Hope you enjoy them <3
 
 ## Try it
 
